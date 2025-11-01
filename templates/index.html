@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clasificador de Compra - Regresión Logística</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Análisis de Probabilidad de Compra</h1>
+        <p style="text-align: center;">Introduce los datos de un cliente para predecir si comprará el producto.</p>
+        
+        <form method="POST" action="/">
+            <label for="edad">Edad:</label>
+            <input type="number" id="edad" name="edad" required min="18" value="{{ request.form.get('edad', '') }}">
+            
+            <label for="salario">Salario Estimado ($):</label>
+            <input type="number" id="salario" name="salario" required min="0" value="{{ request.form.get('salario', '') }}">
+            
+            <button type="submit">Predecir</button>
+        </form>
+
+        {% if error %}
+            <div class="resultado error">
+                <strong>Error:</strong> {{ error }}
+            </div>
+        {% elif prediccion %}
+            <div class="resultado {% if prediccion == 'SÍ COMPRARÁ' %}prediccion-si{% else %}prediccion-no{% endif %}">
+                <p><strong>Resultado del Modelo:</strong> {{ prediccion }}</p>
+                <p><strong>Probabilidad de Compra:</strong> {{ probabilidad }}</p>
+                {% if prediccion == 'SÍ COMPRARÁ' %}
+                    <p style="font-size: 0.9em;">¡Cliente Potencial! Es una buena oportunidad.</p>
+                {% else %}
+                    <p style="font-size: 0.9em;">Es menos probable que compre. Evite la inversión excesiva.</p>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
